@@ -1,9 +1,3 @@
-// ============================================================================
-// EmergencyTriage.cpp - Pure C++ Console Application (No GUI / No Qt)
-// ============================================================================
-// Combines Models, Queue, Stack, PatientBST, ObservationList, TriageManager,
-// and a complete interactive console menu in standard C++.
-// ============================================================================
 
 #include <iostream>
 #include <string>
@@ -11,7 +5,7 @@
 #include <limits>
 
 // ============================================================================
-// 1. Models (from Models.h)
+// 1. Models 
 // ============================================================================
 
 enum class Priority { High, Medium, Low };
@@ -40,7 +34,7 @@ struct PriorityChange {
 };
 
 // ============================================================================
-// 2. Queue (from Queue.h & Queue.cpp)
+// 2. Queue 
 // ============================================================================
 
 const int MAX_SIZE = 100;
@@ -183,7 +177,7 @@ int Queue::getAll(int arr[], int capacity) const {
 }
 
 // ============================================================================
-// 3. Stack (from Stack.h & Stack.cpp)
+// 3. Stack 
 // ============================================================================
 
 class Stack
@@ -205,7 +199,7 @@ public:
     int getAll(PriorityChange arr[], int capacity) const;
     int search(int id) const;
 
-    // Bubble sort by new priority (High first). Returns the sorted copy.
+  
     int sortByPriority(PriorityChange arr[], int capacity) const;
 };
 
@@ -246,8 +240,7 @@ int Stack::getAll(PriorityChange arr[], int capacity) const
     return count;
 }
 
-// Linear search from the top: returns the position (1 = top) of the latest
-// change for this case, or -1 if the case has no change.
+
 int Stack::search(int id) const
 {
     for (int i = top; i >= 0; i--)
